@@ -270,7 +270,7 @@ export default function StreamView() {
       </div>
 
       {/* Chat Panel */}
-      <div className="w-full lg:w-[350px] bg-[#0F0F13] border-t lg:border-t-0 lg:border-l border-white/5 flex flex-col h-[400px] lg:h-auto">
+      <div className="w-full lg:w-[350px] bg-[#0F0F13] border-t lg:border-t-0 lg:border-l border-white/5 flex flex-col h-[400px] lg:h-auto relative z-10">
         {/* Chat Header */}
         <div className="p-4 border-b border-white/5 flex items-center justify-between">
           <h3 className="font-semibold font-['Outfit']">Live Chat</h3>
@@ -312,7 +312,7 @@ export default function StreamView() {
         </ScrollArea>
 
         {/* Chat Input */}
-        <form onSubmit={sendMessage} className="chat-input-container">
+        <form onSubmit={sendMessage} className="chat-input-container relative z-20">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-xs text-[#71717A]">Als:</span>
             <Input
