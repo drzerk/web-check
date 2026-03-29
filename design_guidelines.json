@@ -1,0 +1,110 @@
+{
+  "project_overview": {
+    "domain": "Live Streaming Dashboard",
+    "theme": "Dark",
+    "archetype": "Archetype 7: Electric & Neon",
+    "emotional_tone": "Immersive, high-energy, futuristic, real-time"
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "IBM Plex Sans",
+    "banned_fonts": [
+      "Inter",
+      "Roboto",
+      "Open Sans",
+      "Lato",
+      "Syne"
+    ],
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-black",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl tracking-tight font-semibold",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm",
+      "overline": "text-xs uppercase tracking-[0.2em] font-bold"
+    }
+  },
+  "color_palette": {
+    "base": {
+      "void_black": "#050505",
+      "matte_black": "#0F0F13",
+      "gloss_black": "#18181C"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "accents": {
+      "cyan": "#00E5FF",
+      "hot_pink": "#FF007F",
+      "cyber_yellow": "#FFD600",
+      "laser_green": "#39FF14"
+    },
+    "semantic": {
+      "live_indicator": "#FF007F",
+      "online_status": "#39FF14",
+      "primary_action": "#00E5FF",
+      "warning": "#FFD600"
+    }
+  },
+  "surfaces_and_theming": {
+    "panels": "bg-[#0F0F13] border border-white/5 rounded-2xl shadow-sm",
+    "glass_header": "bg-[#050505]/60 backdrop-blur-2xl border-b border-white/10 backdrop-saturate-150",
+    "tracing_beam_card": "relative border border-transparent [mask-clip:padding-box,border-box] [mask-composite:intersect] bg-gradient-to-r from-[#00E5FF]/20 to-[#FF007F]/20",
+    "stream_player_container": "bg-[#050505] border border-white/10 rounded-2xl overflow-hidden aspect-video relative shadow-[0_0_30px_rgba(0,229,255,0.05)]",
+    "chat_container": "bg-[#0F0F13] border-l border-white/5 h-full flex flex-col"
+  },
+  "spacing_and_layout": {
+    "philosophy": "The 'Control Room' Grid (For Dashboards) - Every pixel utilized, high density but with breathing room.",
+    "dashboard_grid": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "padding_scale": "p-4, p-6, p-8 for containers. Generous internal padding.",
+    "alignment": "Left-align dense content. Optical alignment for icons + text."
+  },
+  "components": {
+    "navigation": "Fixed sidebar on desktop, bottom bar or glassmorphism hamburger on mobile. Contains Logo, Dashboard links, Stream Settings, Analytics.",
+    "buttons": "Primary: bg-[#00E5FF] text-black font-bold hover:bg-[#00E5FF]/80 hover:scale-[1.02] transition-all. Live CTA: bg-[#FF007F] text-white animate-pulse.",
+    "live_badge": "bg-[#FF007F]/20 text-[#FF007F] border border-[#FF007F]/50 px-2 py-1 rounded-md text-xs font-bold uppercase tracking-widest flex items-center gap-2 (with a blinking dot).",
+    "forms_and_inputs": "Shadcn UI Input/Select heavily customized. bg-[#050505] border border-white/10 focus:border-[#00E5FF] focus:ring-1 focus:ring-[#00E5FF] text-white.",
+    "chat_messages": "Striped or subtle background differentiation. Usernames in cyan or pink. Text in secondary white. Dense padding (py-1 px-3).",
+    "tabs": "Shadcn Tabs. Override height, use transparent background, active state has bottom border in cyan or pink."
+  },
+  "interactions_and_motion": {
+    "hover_states": "Buttons and links must explicitly set hover text color. Add subtle glow (drop-shadow-[0_0_8px_rgba(0,229,255,0.5)]) on interactive elements.",
+    "transitions": "Use specific properties (transition-colors, transition-transform duration-200 ease-out).",
+    "loading": "ASCII art loaders or cyber-yellow spinning segments."
+  },
+  "media_and_assets": {
+    "icons": "@phosphor-icons/react",
+    "icon_instructions": "yarn add @phosphor-icons/react. Use Duotone weight for high-end feel.",
+    "image_urls": [
+      {
+        "category": "user_avatar_1",
+        "url": "https://images.unsplash.com/photo-1741335087341-5d7e443c3e11?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwxfHxnYW1lciUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NDc5NDExNXww&ixlib=rb-4.1.0&q=85",
+        "description": "Smiling gamer girl with a controller. Use for current user profile picture."
+      },
+      {
+        "category": "user_avatar_2",
+        "url": "https://images.pexels.com/photos/7047671/pexels-photo-7047671.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Man in plaid shirt wearing headphones. Use for top donator or another streamer."
+      },
+      {
+        "category": "stream_thumbnail_1",
+        "url": "https://images.pexels.com/photos/33050960/pexels-photo-33050960.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Dynamic gaming setup with neon. Use for offline stream banner or recorded video thumbnail."
+      },
+      {
+        "category": "stream_thumbnail_2",
+        "url": "https://images.unsplash.com/photo-1616093700899-dddbfc0fe7d4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHw0fHxuZW9uJTIwZ2FtaW5nJTIwc2V0dXB8ZW58MHx8fHwxNzc0Nzk0MTE2fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Desk topped with three computer monitors. Use for alternate channel thumbnail."
+      }
+    ]
+  },
+  "instructions_to_main_agent": {
+    "html_structure": "Use strictly semantic HTML (div, nav, aside, main, section). For the main streaming layout, avoid wrapping everything in restrictive containers if full-bleed is needed. Use h-screen for the dashboard layout.",
+    "layout_architecture": "A typical streaming layout: Left Sidebar (Channels/Nav), Center (Stream Video + Below Video Metadata), Right Sidebar (Live Chat). If on mobile, stack Video -> Chat -> Meta.",
+    "rtmp_player": "Embed the video player using standard HTML5 <video> tag (mock the RTMP stream URL using a placeholder video like a static mp4 or standard react-player setup). Maintain aspect-video ratio strictly.",
+    "testing": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case."
+  }
+}
