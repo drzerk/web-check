@@ -149,21 +149,21 @@ export default function Recordings() {
           <h1 className="text-3xl sm:text-4xl font-black font-['Outfit'] tracking-tight">
             Aufnahmen
           </h1>
-          <p className="text-[#A1A1AA] mt-1">
+          <p className="text-[#C0C0B8] mt-1">
             Deine gespeicherten Stream-Aufnahmen
           </p>
         </div>
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogTrigger asChild>
             <Button 
-              className="bg-[#FFD600] text-black font-bold hover:bg-[#FFD600]/80"
+              className="bg-[#B4FF00] text-black font-bold hover:bg-[#B4FF00]/80"
               data-testid="add-recording-btn"
             >
               <Plus weight="bold" className="w-4 h-4 mr-2" />
               Aufnahme hinzufügen
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-[#0F0F13] border-white/10">
+          <DialogContent className="bg-[#1A1A1A] border-#F0F0E8/10">
             <DialogHeader>
               <DialogTitle className="font-['Outfit']">Aufnahme hinzufügen</DialogTitle>
               <DialogDescription>
@@ -189,7 +189,7 @@ export default function Recordings() {
                   <SelectTrigger data-testid="recording-channel-select">
                     <SelectValue placeholder="Kanal auswählen" />
                   </SelectTrigger>
-                  <SelectContent className="bg-[#18181C] border-white/10">
+                  <SelectContent className="bg-[#252525] border-#F0F0E8/10">
                     {channels.map(channel => (
                       <SelectItem key={channel.id} value={channel.id}>
                         {channel.name}
@@ -231,13 +231,13 @@ export default function Recordings() {
               <Button 
                 variant="outline" 
                 onClick={() => setDialogOpen(false)}
-                className="border-white/10"
+                className="border-#F0F0E8/10"
               >
                 Abbrechen
               </Button>
               <Button 
                 onClick={createRecording}
-                className="bg-[#FFD600] text-black font-bold hover:bg-[#FFD600]/80"
+                className="bg-[#B4FF00] text-black font-bold hover:bg-[#B4FF00]/80"
                 data-testid="save-recording-btn"
               >
                 Hinzufügen
@@ -250,7 +250,7 @@ export default function Recordings() {
       {/* Video Player Modal */}
       {selectedRecording && (
         <Dialog open={!!selectedRecording} onOpenChange={() => setSelectedRecording(null)}>
-          <DialogContent className="bg-[#0F0F13] border-white/10 max-w-4xl">
+          <DialogContent className="bg-[#1A1A1A] border-#F0F0E8/10 max-w-4xl">
             <DialogHeader>
               <DialogTitle className="font-['Outfit']">{selectedRecording.title}</DialogTitle>
             </DialogHeader>
@@ -270,28 +270,28 @@ export default function Recordings() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <Card key={i} className="bg-[#0F0F13] border-white/5">
-              <Skeleton className="aspect-video bg-white/5" />
+            <Card key={i} className="bg-[#1A1A1A] border-#F0F0E8/5">
+              <Skeleton className="aspect-video bg-#F0F0E8/5" />
               <CardContent className="p-4">
-                <Skeleton className="h-5 w-3/4 bg-white/5" />
-                <Skeleton className="h-4 w-1/2 mt-2 bg-white/5" />
+                <Skeleton className="h-5 w-3/4 bg-#F0F0E8/5" />
+                <Skeleton className="h-4 w-1/2 mt-2 bg-#F0F0E8/5" />
               </CardContent>
             </Card>
           ))}
         </div>
       ) : recordings.length === 0 ? (
-        <Card className="bg-[#0F0F13] border-white/5">
+        <Card className="bg-[#1A1A1A] border-#F0F0E8/5">
           <CardContent className="p-12 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-[#18181C] flex items-center justify-center mx-auto mb-4">
-              <FolderSimple weight="duotone" className="w-8 h-8 text-[#71717A]" />
+            <div className="w-16 h-16 rounded-2xl bg-[#252525] flex items-center justify-center mx-auto mb-4">
+              <FolderSimple weight="duotone" className="w-8 h-8 text-[#808078]" />
             </div>
             <h3 className="text-lg font-semibold mb-2">Keine Aufnahmen</h3>
-            <p className="text-[#71717A] mb-6">
+            <p className="text-[#808078] mb-6">
               Du hast noch keine Stream-Aufnahmen gespeichert.
             </p>
             <Button 
               onClick={() => setDialogOpen(true)}
-              className="bg-[#FFD600] text-black font-bold hover:bg-[#FFD600]/80"
+              className="bg-[#B4FF00] text-black font-bold hover:bg-[#B4FF00]/80"
             >
               <Plus weight="bold" className="w-4 h-4 mr-2" />
               Erste Aufnahme hinzufügen
@@ -307,7 +307,7 @@ export default function Recordings() {
               style={{ animationDelay: `${index * 50}ms` }}
               data-testid={`recording-card-${recording.id}`}
             >
-              <div className="relative aspect-video bg-[#18181C] group cursor-pointer" onClick={() => playRecording(recording)}>
+              <div className="relative aspect-video bg-[#252525] group cursor-pointer" onClick={() => playRecording(recording)}>
                 {recording.thumbnail_url ? (
                   <img 
                     src={recording.thumbnail_url} 
@@ -316,12 +316,12 @@ export default function Recordings() {
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    <VideoCamera weight="duotone" className="w-12 h-12 text-[#71717A]" />
+                    <VideoCamera weight="duotone" className="w-12 h-12 text-[#808078]" />
                   </div>
                 )}
                 {/* Play Overlay */}
                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-[#00E5FF] flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-full bg-[#B4FF00] flex items-center justify-center">
                     <Play weight="fill" className="w-8 h-8 text-black ml-1" />
                   </div>
                 </div>
@@ -335,9 +335,9 @@ export default function Recordings() {
               </div>
               <div className="recording-info">
                 <h3 className="font-semibold truncate">{recording.title}</h3>
-                <p className="text-sm text-[#A1A1AA] mt-1">{getChannelName(recording.channel_id)}</p>
+                <p className="text-sm text-[#C0C0B8] mt-1">{getChannelName(recording.channel_id)}</p>
                 <div className="flex items-center justify-between mt-3">
-                  <p className="text-xs text-[#71717A]">
+                  <p className="text-xs text-[#808078]">
                     {new Date(recording.created_at).toLocaleDateString('de-DE')}
                   </p>
                   <AlertDialog>
@@ -351,7 +351,7 @@ export default function Recordings() {
                         <Trash weight="duotone" className="w-4 h-4" />
                       </Button>
                     </AlertDialogTrigger>
-                    <AlertDialogContent className="bg-[#0F0F13] border-white/10">
+                    <AlertDialogContent className="bg-[#1A1A1A] border-#F0F0E8/10">
                       <AlertDialogHeader>
                         <AlertDialogTitle>Aufnahme löschen?</AlertDialogTitle>
                         <AlertDialogDescription>
@@ -359,7 +359,7 @@ export default function Recordings() {
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel className="border-white/10">Abbrechen</AlertDialogCancel>
+                        <AlertDialogCancel className="border-#F0F0E8/10">Abbrechen</AlertDialogCancel>
                         <AlertDialogAction 
                           onClick={() => deleteRecording(recording.id)}
                           className="bg-red-500 hover:bg-red-600"

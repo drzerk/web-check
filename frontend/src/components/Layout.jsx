@@ -63,12 +63,12 @@ export default function Layout() {
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
       {/* Logo */}
-      <div className="p-6 border-b border-white/5">
+      <div className="p-6 border-b border-[#F0F0E8]/5">
         <Link to="/" className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00E5FF] to-[#FF007F] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#B4FF00] flex items-center justify-center">
             <Broadcast weight="duotone" className="w-6 h-6 text-black" />
           </div>
-          <span className="font-bold text-xl font-['Outfit'] tracking-tight">
+          <span className="font-bold text-xl font-['Outfit'] tracking-tight text-[#F0F0E8]">
             LiveStream
           </span>
         </Link>
@@ -76,7 +76,7 @@ export default function Layout() {
 
       {/* Navigation */}
       <nav className="p-4">
-        <p className="text-xs uppercase tracking-[0.2em] text-[#71717A] font-bold mb-4 px-3">
+        <p className="text-xs uppercase tracking-[0.2em] text-[#808078] font-bold mb-4 px-3">
           Navigation
         </p>
         <ul className="space-y-1">
@@ -90,8 +90,8 @@ export default function Layout() {
                   data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 ${
                     isActive
-                      ? "bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30"
-                      : "text-[#A1A1AA] hover:bg-white/5 hover:text-white"
+                      ? "bg-[#B4FF00]/10 text-[#B4FF00] border border-[#B4FF00]/30"
+                      : "text-[#C0C0B8] hover:bg-[#F0F0E8]/5 hover:text-[#F0F0E8]"
                   }`}
                   onClick={() => setMobileOpen(false)}
                 >
@@ -100,7 +100,7 @@ export default function Layout() {
                   {item.path === "/notifications" && unreadCount > 0 && (
                     <Badge 
                       variant="destructive" 
-                      className="ml-auto bg-[#FF007F] text-white text-xs px-2"
+                      className="ml-auto bg-[#B4FF00] text-black text-xs px-2"
                     >
                       {unreadCount}
                     </Badge>
@@ -114,13 +114,13 @@ export default function Layout() {
 
       {/* Live Channels */}
       <div className="flex-1 p-4 overflow-hidden">
-        <p className="text-xs uppercase tracking-[0.2em] text-[#71717A] font-bold mb-4 px-3">
+        <p className="text-xs uppercase tracking-[0.2em] text-[#808078] font-bold mb-4 px-3">
           Kanäle
         </p>
         <ScrollArea className="h-[calc(100%-2rem)]">
           <div className="space-y-2">
             {channels.length === 0 ? (
-              <p className="text-sm text-[#71717A] px-3">Keine Kanäle</p>
+              <p className="text-sm text-[#808078] px-3">Keine Kanäle</p>
             ) : (
               channels.map((channel) => (
                 <div
@@ -128,7 +128,7 @@ export default function Layout() {
                   data-testid={`channel-${channel.id}`}
                   className={`channel-card ${channel.is_live ? 'active' : ''}`}
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#18181C] overflow-hidden flex-shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#252525] overflow-hidden flex-shrink-0">
                     {channel.avatar_url ? (
                       <img 
                         src={channel.avatar_url} 
@@ -136,13 +136,13 @@ export default function Layout() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[#71717A]">
+                      <div className="w-full h-full flex items-center justify-center text-[#808078]">
                         <Monitor weight="duotone" className="w-5 h-5" />
                       </div>
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium truncate">{channel.name}</p>
+                    <p className="text-sm font-medium truncate text-[#F0F0E8]">{channel.name}</p>
                     {channel.is_live && (
                       <div className="live-badge mt-1">
                         <span className="dot" />
@@ -160,15 +160,15 @@ export default function Layout() {
   );
 
   return (
-    <div className="min-h-screen bg-[#050505]">
+    <div className="min-h-screen bg-[#080808]">
       {/* Mobile Header */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 glass border-b border-white/10 px-4 py-3">
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 glass border-b border-[#F0F0E8]/10 px-4 py-3">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00E5FF] to-[#FF007F] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#B4FF00] flex items-center justify-center">
               <Broadcast weight="duotone" className="w-4 h-4 text-black" />
             </div>
-            <span className="font-bold text-lg font-['Outfit']">LiveStream</span>
+            <span className="font-bold text-lg font-['Outfit'] text-[#F0F0E8]">LiveStream</span>
           </Link>
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
@@ -176,7 +176,7 @@ export default function Layout() {
                 <List className="w-6 h-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[280px] p-0 bg-[#0F0F13] border-white/5">
+            <SheetContent side="left" className="w-[280px] p-0 bg-[#1A1A1A] border-[#F0F0E8]/5">
               <SidebarContent />
             </SheetContent>
           </Sheet>
@@ -185,7 +185,7 @@ export default function Layout() {
 
       <div className="flex">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:block fixed left-0 top-0 w-[280px] h-screen bg-[#0F0F13] border-r border-white/5">
+        <aside className="hidden lg:block fixed left-0 top-0 w-[280px] h-screen bg-[#1A1A1A] border-r border-[#F0F0E8]/5">
           <SidebarContent />
         </aside>
 

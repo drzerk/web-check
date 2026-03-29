@@ -143,14 +143,14 @@ export default function StreamView() {
     return (
       <div className="flex flex-col lg:flex-row h-screen" data-testid="stream-view-loading">
         <div className="flex-1 p-6">
-          <Skeleton className="aspect-video w-full bg-white/5 rounded-2xl" />
+          <Skeleton className="aspect-video w-full bg-#F0F0E8/5 rounded-2xl" />
           <div className="mt-6 space-y-4">
-            <Skeleton className="h-8 w-3/4 bg-white/5" />
-            <Skeleton className="h-4 w-1/2 bg-white/5" />
+            <Skeleton className="h-8 w-3/4 bg-#F0F0E8/5" />
+            <Skeleton className="h-4 w-1/2 bg-#F0F0E8/5" />
           </div>
         </div>
-        <div className="w-full lg:w-[350px] border-l border-white/5">
-          <Skeleton className="h-full bg-white/5" />
+        <div className="w-full lg:w-[350px] border-l border-#F0F0E8/5">
+          <Skeleton className="h-full bg-#F0F0E8/5" />
         </div>
       </div>
     );
@@ -179,7 +179,7 @@ export default function StreamView() {
         {/* Video Player */}
         <div className="p-4 lg:p-6">
           {/* Back Button */}
-          <Link to="/" className="inline-flex items-center gap-2 text-[#A1A1AA] hover:text-white mb-4 transition-colors">
+          <Link to="/" className="inline-flex items-center gap-2 text-[#C0C0B8] hover:text-[#F0F0E8] mb-4 transition-colors">
             <ArrowLeft weight="bold" className="w-4 h-4" />
             <span className="text-sm">Zurück</span>
           </Link>
@@ -222,9 +222,9 @@ export default function StreamView() {
           <div className="mt-6">
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
               <div className="flex items-start gap-4">
-                <Avatar className="w-12 h-12 border-2 border-[#00E5FF]/30">
+                <Avatar className="w-12 h-12 border-2 border-[#B4FF00]/30">
                   <AvatarImage src={channel?.avatar_url} />
-                  <AvatarFallback className="bg-[#18181C] text-[#00E5FF]">
+                  <AvatarFallback className="bg-[#252525] text-[#B4FF00]">
                     <User weight="duotone" className="w-6 h-6" />
                   </AvatarFallback>
                 </Avatar>
@@ -232,7 +232,7 @@ export default function StreamView() {
                   <h1 className="text-xl lg:text-2xl font-bold font-['Outfit']" data-testid="stream-title">
                     {stream.title}
                   </h1>
-                  <p className="text-[#A1A1AA] mt-1" data-testid="channel-name">
+                  <p className="text-[#C0C0B8] mt-1" data-testid="channel-name">
                     {channel?.name || "Unbekannter Kanal"}
                   </p>
                 </div>
@@ -242,7 +242,7 @@ export default function StreamView() {
                 <Button 
                   variant="outline" 
                   size="sm"
-                  className="border-white/10 hover:bg-white/5 hover:text-white"
+                  className="border-#F0F0E8/10 hover:bg-#F0F0E8/5 hover:text-[#F0F0E8]"
                   onClick={handleShare}
                   data-testid="share-btn"
                 >
@@ -252,7 +252,7 @@ export default function StreamView() {
                 <Button 
                   variant="outline" 
                   size="sm"
-                  className="border-white/10 hover:bg-[#FF007F]/10 hover:text-[#FF007F] hover:border-[#FF007F]/30"
+                  className="border-#F0F0E8/10 hover:bg-[#B4FF00]/10 hover:text-[#B4FF00] hover:border-[#B4FF00]/30"
                   data-testid="like-btn"
                 >
                   <Heart weight="duotone" className="w-4 h-4" />
@@ -261,7 +261,7 @@ export default function StreamView() {
             </div>
 
             {stream.description && (
-              <p className="mt-4 text-[#A1A1AA] leading-relaxed" data-testid="stream-description">
+              <p className="mt-4 text-[#C0C0B8] leading-relaxed" data-testid="stream-description">
                 {stream.description}
               </p>
             )}
@@ -270,12 +270,12 @@ export default function StreamView() {
       </div>
 
       {/* Chat Panel */}
-      <div className="w-full lg:w-[350px] bg-[#0F0F13] border-t lg:border-t-0 lg:border-l border-white/5 flex flex-col h-[400px] lg:h-auto relative z-10">
+      <div className="w-full lg:w-[350px] bg-[#1A1A1A] border-t lg:border-t-0 lg:border-l border-#F0F0E8/5 flex flex-col h-[400px] lg:h-auto relative z-10">
         {/* Chat Header */}
-        <div className="p-4 border-b border-white/5 flex items-center justify-between">
+        <div className="p-4 border-b border-#F0F0E8/5 flex items-center justify-between">
           <h3 className="font-semibold font-['Outfit']">Live Chat</h3>
-          <div className="flex items-center gap-2 text-sm text-[#A1A1AA]">
-            <div className="w-2 h-2 bg-[#39FF14] rounded-full" />
+          <div className="flex items-center gap-2 text-sm text-[#C0C0B8]">
+            <div className="w-2 h-2 bg-[#B4FF00] rounded-full" />
             {viewerCount} Zuschauer
           </div>
         </div>
@@ -284,7 +284,7 @@ export default function StreamView() {
         <ScrollArea className="flex-1 p-4" data-testid="chat-messages">
           <div className="space-y-3">
             {messages.length === 0 ? (
-              <p className="text-center text-[#71717A] text-sm py-8">
+              <p className="text-center text-[#808078] text-sm py-8">
                 Sei der Erste, der eine Nachricht schreibt!
               </p>
             ) : (
@@ -296,7 +296,7 @@ export default function StreamView() {
                 >
                   <div className="flex items-center gap-2">
                     <span className="chat-username">{msg.username}</span>
-                    <span className="text-[#71717A] text-xs">
+                    <span className="text-[#808078] text-xs">
                       {new Date(msg.timestamp).toLocaleTimeString('de-DE', { 
                         hour: '2-digit', 
                         minute: '2-digit' 
@@ -314,11 +314,11 @@ export default function StreamView() {
         {/* Chat Input */}
         <form onSubmit={sendMessage} className="chat-input-container relative z-20">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs text-[#71717A]">Als:</span>
+            <span className="text-xs text-[#808078]">Als:</span>
             <Input
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="h-7 text-xs bg-[#050505] border-white/10 w-32"
+              className="h-7 text-xs bg-[#080808] border-#F0F0E8/10 w-32"
               placeholder="Dein Name"
               data-testid="username-input"
             />
@@ -328,13 +328,13 @@ export default function StreamView() {
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
               placeholder="Nachricht senden..."
-              className="flex-1 bg-[#050505] border-white/10"
+              className="flex-1 bg-[#080808] border-#F0F0E8/10"
               data-testid="chat-input"
             />
             <Button 
               type="submit" 
               size="icon"
-              className="bg-[#00E5FF] text-black hover:bg-[#00E5FF]/80"
+              className="bg-[#B4FF00] text-black hover:bg-[#B4FF00]/80"
               disabled={!newMessage.trim()}
               data-testid="send-message-btn"
             >

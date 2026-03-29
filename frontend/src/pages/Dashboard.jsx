@@ -64,25 +64,25 @@ export default function Dashboard() {
       label: "Kanäle", 
       value: stats?.total_channels || 0, 
       icon: Users, 
-      color: "#00E5FF" 
+      color: "#B4FF00" 
     },
     { 
       label: "Streams", 
       value: stats?.total_streams || 0, 
       icon: Broadcast, 
-      color: "#FF007F" 
+      color: "#B4FF00" 
     },
     { 
       label: "Live Jetzt", 
       value: stats?.live_streams || 0, 
       icon: VideoCamera, 
-      color: "#39FF14" 
+      color: "#B4FF00" 
     },
     { 
       label: "Aufnahmen", 
       value: stats?.total_recordings || 0, 
       icon: FolderSimple, 
-      color: "#FFD600" 
+      color: "#B4FF00" 
     },
   ];
 
@@ -91,17 +91,17 @@ export default function Dashboard() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-black font-['Outfit'] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-black font-['Outfit'] tracking-tight text-[#F0F0E8]">
             Dashboard
           </h1>
-          <p className="text-[#A1A1AA] mt-1">
+          <p className="text-[#C0C0B8] mt-1">
             Willkommen bei deiner Live-Streaming-Plattform
           </p>
         </div>
         <Link to="/manage">
           <Button 
             data-testid="new-stream-btn"
-            className="bg-[#00E5FF] text-black font-bold hover:bg-[#00E5FF]/80 transition-all btn-glow"
+            className="bg-[#B4FF00] text-black font-bold hover:bg-[#B4FF00]/80 transition-all btn-glow"
           >
             <Broadcast weight="duotone" className="w-5 h-5 mr-2" />
             Neuer Stream
@@ -117,7 +117,7 @@ export default function Dashboard() {
             <Card 
               key={stat.label}
               data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}
-              className="bg-[#0F0F13] border-white/5 hover:border-white/10 transition-colors"
+              className="bg-[#1A1A1A] border-[#F0F0E8]/5 hover:border-[#F0F0E8]/10 transition-colors"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <CardContent className="p-6">
@@ -125,8 +125,8 @@ export default function Dashboard() {
                   <div>
                     {loading ? (
                       <>
-                        <Skeleton className="h-8 w-16 bg-white/5" />
-                        <Skeleton className="h-4 w-20 mt-2 bg-white/5" />
+                        <Skeleton className="h-8 w-16 bg-[#F0F0E8]/5" />
+                        <Skeleton className="h-4 w-20 mt-2 bg-[#F0F0E8]/5" />
                       </>
                     ) : (
                       <>
@@ -136,7 +136,7 @@ export default function Dashboard() {
                         >
                           {stat.value}
                         </p>
-                        <p className="text-sm text-[#71717A] mt-1">{stat.label}</p>
+                        <p className="text-sm text-[#808078] mt-1">{stat.label}</p>
                       </>
                     )}
                   </div>
@@ -160,7 +160,7 @@ export default function Dashboard() {
             <span className="dot" />
             LIVE JETZT
           </div>
-          <span className="text-[#71717A] text-sm">
+          <span className="text-[#808078] text-sm">
             {liveStreams.length} {liveStreams.length === 1 ? "Stream" : "Streams"} aktiv
           </span>
         </div>
@@ -168,27 +168,27 @@ export default function Dashboard() {
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {[1, 2, 3].map((i) => (
-              <Card key={i} className="bg-[#0F0F13] border-white/5">
-                <Skeleton className="aspect-video bg-white/5" />
+              <Card key={i} className="bg-[#1A1A1A] border-[#F0F0E8]/5">
+                <Skeleton className="aspect-video bg-[#F0F0E8]/5" />
                 <CardContent className="p-4">
-                  <Skeleton className="h-5 w-3/4 bg-white/5" />
-                  <Skeleton className="h-4 w-1/2 mt-2 bg-white/5" />
+                  <Skeleton className="h-5 w-3/4 bg-[#F0F0E8]/5" />
+                  <Skeleton className="h-4 w-1/2 mt-2 bg-[#F0F0E8]/5" />
                 </CardContent>
               </Card>
             ))}
           </div>
         ) : liveStreams.length === 0 ? (
-          <Card className="bg-[#0F0F13] border-white/5">
+          <Card className="bg-[#1A1A1A] border-[#F0F0E8]/5">
             <CardContent className="p-12 text-center">
-              <div className="w-16 h-16 rounded-2xl bg-[#18181C] flex items-center justify-center mx-auto mb-4">
-                <VideoCamera weight="duotone" className="w-8 h-8 text-[#71717A]" />
+              <div className="w-16 h-16 rounded-2xl bg-[#252525] flex items-center justify-center mx-auto mb-4">
+                <VideoCamera weight="duotone" className="w-8 h-8 text-[#808078]" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">Keine Live-Streams</h3>
-              <p className="text-[#71717A] mb-6">
+              <h3 className="text-lg font-semibold mb-2 text-[#F0F0E8]">Keine Live-Streams</h3>
+              <p className="text-[#808078] mb-6">
                 Es gibt derzeit keine aktiven Streams. Starte einen neuen Stream!
               </p>
               <Link to="/manage">
-                <Button className="bg-[#FF007F] text-white font-bold hover:bg-[#FF007F]/80 btn-glow-pink">
+                <Button className="bg-[#B4FF00] text-black font-bold hover:bg-[#B4FF00]/80 btn-glow">
                   <Play weight="fill" className="w-4 h-4 mr-2" />
                   Stream starten
                 </Button>
@@ -205,8 +205,8 @@ export default function Dashboard() {
                 className="block animate-slideIn"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <Card className="bg-[#0F0F13] border-white/5 hover:border-[#FF007F]/30 transition-all duration-300 overflow-hidden group">
-                  <div className="relative aspect-video bg-[#18181C]">
+                <Card className="bg-[#1A1A1A] border-[#F0F0E8]/5 hover:border-[#B4FF00]/30 transition-all duration-300 overflow-hidden group">
+                  <div className="relative aspect-video bg-[#252525]">
                     {stream.thumbnail_url ? (
                       <img 
                         src={stream.thumbnail_url} 
@@ -215,12 +215,12 @@ export default function Dashboard() {
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
-                        <VideoCamera weight="duotone" className="w-12 h-12 text-[#71717A]" />
+                        <VideoCamera weight="duotone" className="w-12 h-12 text-[#808078]" />
                       </div>
                     )}
                     {/* Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                      <Button size="sm" className="bg-[#FF007F] text-white font-bold">
+                      <Button size="sm" className="bg-[#B4FF00] text-black font-bold">
                         <Play weight="fill" className="w-4 h-4 mr-1" />
                         Ansehen
                       </Button>
@@ -237,8 +237,8 @@ export default function Dashboard() {
                     </div>
                   </div>
                   <CardContent className="p-4">
-                    <h3 className="font-semibold text-white truncate">{stream.title}</h3>
-                    <p className="text-sm text-[#A1A1AA] mt-1">
+                    <h3 className="font-semibold text-[#F0F0E8] truncate">{stream.title}</h3>
+                    <p className="text-sm text-[#C0C0B8] mt-1">
                       {getChannelName(stream.channel_id)}
                     </p>
                   </CardContent>
@@ -251,38 +251,38 @@ export default function Dashboard() {
 
       {/* Quick Actions */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="bg-gradient-to-br from-[#00E5FF]/10 to-transparent border-[#00E5FF]/20">
+        <Card className="bg-gradient-to-br from-[#B4FF00]/10 to-transparent border-[#B4FF00]/20">
           <CardHeader>
-            <CardTitle className="flex items-center gap-3 text-[#00E5FF]">
+            <CardTitle className="flex items-center gap-3 text-[#B4FF00]">
               <Broadcast weight="duotone" className="w-6 h-6" />
               Stream erstellen
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-[#A1A1AA] mb-4">
+            <p className="text-[#C0C0B8] mb-4">
               Erstelle einen neuen Stream und teile ihn mit deinen Zuschauern.
             </p>
             <Link to="/manage">
-              <Button variant="outline" className="border-[#00E5FF]/50 text-[#00E5FF] hover:bg-[#00E5FF]/10 hover:text-[#00E5FF]">
+              <Button variant="outline" className="border-[#B4FF00]/50 text-[#B4FF00] hover:bg-[#B4FF00]/10 hover:text-[#B4FF00]">
                 Stream verwalten
               </Button>
             </Link>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-[#FF007F]/10 to-transparent border-[#FF007F]/20">
+        <Card className="bg-gradient-to-br from-[#B4FF00]/10 to-transparent border-[#B4FF00]/20">
           <CardHeader>
-            <CardTitle className="flex items-center gap-3 text-[#FF007F]">
+            <CardTitle className="flex items-center gap-3 text-[#B4FF00]">
               <FolderSimple weight="duotone" className="w-6 h-6" />
               Aufnahmen ansehen
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-[#A1A1AA] mb-4">
+            <p className="text-[#C0C0B8] mb-4">
               Sieh dir deine gespeicherten Stream-Aufnahmen an.
             </p>
             <Link to="/recordings">
-              <Button variant="outline" className="border-[#FF007F]/50 text-[#FF007F] hover:bg-[#FF007F]/10 hover:text-[#FF007F]">
+              <Button variant="outline" className="border-[#B4FF00]/50 text-[#B4FF00] hover:bg-[#B4FF00]/10 hover:text-[#B4FF00]">
                 Zu den Aufnahmen
               </Button>
             </Link>

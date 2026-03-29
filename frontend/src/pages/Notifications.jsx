@@ -83,12 +83,12 @@ export default function Notifications() {
           <h1 className="text-3xl sm:text-4xl font-black font-['Outfit'] tracking-tight flex items-center gap-3">
             Benachrichtigungen
             {unreadCount > 0 && (
-              <span className="text-base bg-[#FF007F] text-white px-2 py-0.5 rounded-full font-medium">
+              <span className="text-base bg-[#B4FF00] text-[#F0F0E8] px-2 py-0.5 rounded-full font-medium">
                 {unreadCount} neu
               </span>
             )}
           </h1>
-          <p className="text-[#A1A1AA] mt-1">
+          <p className="text-[#C0C0B8] mt-1">
             Bleib auf dem Laufenden über Live-Streams
           </p>
         </div>
@@ -96,7 +96,7 @@ export default function Notifications() {
           <Button 
             variant="outline"
             onClick={markAllAsRead}
-            className="border-white/10 hover:bg-white/5 hover:text-white"
+            className="border-#F0F0E8/10 hover:bg-#F0F0E8/5 hover:text-[#F0F0E8]"
             data-testid="mark-all-read-btn"
           >
             <CheckCircle weight="duotone" className="w-4 h-4 mr-2" />
@@ -109,13 +109,13 @@ export default function Notifications() {
       {loading ? (
         <div className="space-y-4">
           {[1, 2, 3, 4, 5].map((i) => (
-            <Card key={i} className="bg-[#0F0F13] border-white/5">
+            <Card key={i} className="bg-[#1A1A1A] border-#F0F0E8/5">
               <CardContent className="p-4">
                 <div className="flex items-start gap-4">
-                  <Skeleton className="w-12 h-12 rounded-full bg-white/5" />
+                  <Skeleton className="w-12 h-12 rounded-full bg-#F0F0E8/5" />
                   <div className="flex-1">
-                    <Skeleton className="h-5 w-3/4 bg-white/5" />
-                    <Skeleton className="h-4 w-1/2 mt-2 bg-white/5" />
+                    <Skeleton className="h-5 w-3/4 bg-#F0F0E8/5" />
+                    <Skeleton className="h-4 w-1/2 mt-2 bg-#F0F0E8/5" />
                   </div>
                 </div>
               </CardContent>
@@ -123,13 +123,13 @@ export default function Notifications() {
           ))}
         </div>
       ) : notifications.length === 0 ? (
-        <Card className="bg-[#0F0F13] border-white/5">
+        <Card className="bg-[#1A1A1A] border-#F0F0E8/5">
           <CardContent className="p-12 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-[#18181C] flex items-center justify-center mx-auto mb-4">
-              <Bell weight="duotone" className="w-8 h-8 text-[#71717A]" />
+            <div className="w-16 h-16 rounded-2xl bg-[#252525] flex items-center justify-center mx-auto mb-4">
+              <Bell weight="duotone" className="w-8 h-8 text-[#808078]" />
             </div>
             <h3 className="text-lg font-semibold mb-2">Keine Benachrichtigungen</h3>
-            <p className="text-[#71717A]">
+            <p className="text-[#808078]">
               Wenn ein Kanal live geht, wirst du hier benachrichtigt.
             </p>
           </CardContent>
@@ -139,8 +139,8 @@ export default function Notifications() {
           {notifications.map((notification, index) => (
             <Card 
               key={notification.id}
-              className={`bg-[#0F0F13] border-white/5 transition-all cursor-pointer hover:border-white/10 animate-slideIn ${
-                !notification.read ? 'bg-[#00E5FF]/5 border-[#00E5FF]/20' : ''
+              className={`bg-[#1A1A1A] border-#F0F0E8/5 transition-all cursor-pointer hover:border-#F0F0E8/10 animate-slideIn ${
+                !notification.read ? 'bg-[#B4FF00]/5 border-[#B4FF00]/20' : ''
               }`}
               style={{ animationDelay: `${index * 50}ms` }}
               onClick={() => !notification.read && markAsRead(notification.id)}
@@ -150,29 +150,29 @@ export default function Notifications() {
                 <div className="flex items-start gap-4">
                   <div className={`w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 ${
                     !notification.read 
-                      ? 'bg-[#FF007F]/20' 
-                      : 'bg-[#18181C]'
+                      ? 'bg-[#B4FF00]/20' 
+                      : 'bg-[#252525]'
                   }`}>
                     {!notification.read ? (
-                      <BellRinging weight="duotone" className="w-6 h-6 text-[#FF007F]" />
+                      <BellRinging weight="duotone" className="w-6 h-6 text-[#B4FF00]" />
                     ) : (
-                      <Broadcast weight="duotone" className="w-6 h-6 text-[#71717A]" />
+                      <Broadcast weight="duotone" className="w-6 h-6 text-[#808078]" />
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <p className={`font-medium ${!notification.read ? 'text-white' : 'text-[#A1A1AA]'}`}>
+                        <p className={`font-medium ${!notification.read ? 'text-[#F0F0E8]' : 'text-[#C0C0B8]'}`}>
                           {notification.message}
                         </p>
                         <div className="flex items-center gap-2 mt-1">
-                          <span className="text-sm text-[#00E5FF]">{notification.channel_name}</span>
-                          <span className="text-[#71717A]">•</span>
-                          <span className="text-sm text-[#71717A]">{formatTime(notification.created_at)}</span>
+                          <span className="text-sm text-[#B4FF00]">{notification.channel_name}</span>
+                          <span className="text-[#808078]">•</span>
+                          <span className="text-sm text-[#808078]">{formatTime(notification.created_at)}</span>
                         </div>
                       </div>
                       {!notification.read && (
-                        <div className="w-2 h-2 rounded-full bg-[#00E5FF] flex-shrink-0 mt-2" />
+                        <div className="w-2 h-2 rounded-full bg-[#B4FF00] flex-shrink-0 mt-2" />
                       )}
                     </div>
                   </div>
@@ -184,15 +184,15 @@ export default function Notifications() {
       )}
 
       {/* Info Card */}
-      <Card className="bg-gradient-to-br from-[#00E5FF]/10 to-transparent border-[#00E5FF]/20">
+      <Card className="bg-gradient-to-br from-[#B4FF00]/10 to-transparent border-[#B4FF00]/20">
         <CardHeader>
-          <CardTitle className="flex items-center gap-3 text-[#00E5FF] text-lg">
+          <CardTitle className="flex items-center gap-3 text-[#B4FF00] text-lg">
             <BellRinging weight="duotone" className="w-5 h-5" />
             Über Benachrichtigungen
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-[#A1A1AA] text-sm">
+          <p className="text-[#C0C0B8] text-sm">
             Du erhältst automatisch eine Benachrichtigung, wenn einer deiner Kanäle live geht. 
             So verpasst du nie einen Stream!
           </p>

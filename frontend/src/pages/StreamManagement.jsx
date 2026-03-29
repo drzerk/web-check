@@ -210,17 +210,17 @@ export default function StreamManagement() {
           <h1 className="text-3xl sm:text-4xl font-black font-['Outfit'] tracking-tight">
             Stream Management
           </h1>
-          <p className="text-[#A1A1AA] mt-1">
+          <p className="text-[#C0C0B8] mt-1">
             Verwalte deine Kanäle und Streams
           </p>
         </div>
       </div>
 
       <Tabs defaultValue="streams" className="space-y-6">
-        <TabsList className="bg-[#0F0F13] border border-white/5">
+        <TabsList className="bg-[#1A1A1A] border border-#F0F0E8/5">
           <TabsTrigger 
             value="streams" 
-            className="data-[state=active]:bg-[#00E5FF]/10 data-[state=active]:text-[#00E5FF]"
+            className="data-[state=active]:bg-[#B4FF00]/10 data-[state=active]:text-[#B4FF00]"
             data-testid="tab-streams"
           >
             <Broadcast weight="duotone" className="w-4 h-4 mr-2" />
@@ -228,7 +228,7 @@ export default function StreamManagement() {
           </TabsTrigger>
           <TabsTrigger 
             value="channels" 
-            className="data-[state=active]:bg-[#00E5FF]/10 data-[state=active]:text-[#00E5FF]"
+            className="data-[state=active]:bg-[#B4FF00]/10 data-[state=active]:text-[#B4FF00]"
             data-testid="tab-channels"
           >
             <Monitor weight="duotone" className="w-4 h-4 mr-2" />
@@ -248,14 +248,14 @@ export default function StreamManagement() {
             }}>
               <DialogTrigger asChild>
                 <Button 
-                  className="bg-[#00E5FF] text-black font-bold hover:bg-[#00E5FF]/80 btn-glow"
+                  className="bg-[#B4FF00] text-black font-bold hover:bg-[#B4FF00]/80 btn-glow"
                   data-testid="create-stream-btn"
                 >
                   <Plus weight="bold" className="w-4 h-4 mr-2" />
                   Neuer Stream
                 </Button>
               </DialogTrigger>
-              <DialogContent className="bg-[#0F0F13] border-white/10">
+              <DialogContent className="bg-[#1A1A1A] border-#F0F0E8/10">
                 <DialogHeader>
                   <DialogTitle className="font-['Outfit']">
                     {editingStream ? "Stream bearbeiten" : "Neuen Stream erstellen"}
@@ -284,7 +284,7 @@ export default function StreamManagement() {
                       <SelectTrigger data-testid="stream-channel-select">
                         <SelectValue placeholder="Kanal auswählen" />
                       </SelectTrigger>
-                      <SelectContent className="bg-[#18181C] border-white/10">
+                      <SelectContent className="bg-[#252525] border-#F0F0E8/10">
                         {channels.map(channel => (
                           <SelectItem key={channel.id} value={channel.id}>
                             {channel.name}
@@ -325,13 +325,13 @@ export default function StreamManagement() {
                   <Button 
                     variant="outline" 
                     onClick={() => setStreamDialogOpen(false)}
-                    className="border-white/10"
+                    className="border-#F0F0E8/10"
                   >
                     Abbrechen
                   </Button>
                   <Button 
                     onClick={createOrUpdateStream}
-                    className="bg-[#00E5FF] text-black font-bold hover:bg-[#00E5FF]/80"
+                    className="bg-[#B4FF00] text-black font-bold hover:bg-[#B4FF00]/80"
                     data-testid="save-stream-btn"
                   >
                     {editingStream ? "Speichern" : "Erstellen"}
@@ -342,25 +342,25 @@ export default function StreamManagement() {
           </div>
 
           {channels.length === 0 ? (
-            <Card className="bg-[#0F0F13] border-white/5">
+            <Card className="bg-[#1A1A1A] border-#F0F0E8/5">
               <CardContent className="p-12 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-[#18181C] flex items-center justify-center mx-auto mb-4">
-                  <Monitor weight="duotone" className="w-8 h-8 text-[#71717A]" />
+                <div className="w-16 h-16 rounded-2xl bg-[#252525] flex items-center justify-center mx-auto mb-4">
+                  <Monitor weight="duotone" className="w-8 h-8 text-[#808078]" />
                 </div>
                 <h3 className="text-lg font-semibold mb-2">Kein Kanal vorhanden</h3>
-                <p className="text-[#71717A] mb-4">
+                <p className="text-[#808078] mb-4">
                   Erstelle zuerst einen Kanal, um Streams hinzuzufügen.
                 </p>
               </CardContent>
             </Card>
           ) : streams.length === 0 ? (
-            <Card className="bg-[#0F0F13] border-white/5">
+            <Card className="bg-[#1A1A1A] border-#F0F0E8/5">
               <CardContent className="p-12 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-[#18181C] flex items-center justify-center mx-auto mb-4">
-                  <Broadcast weight="duotone" className="w-8 h-8 text-[#71717A]" />
+                <div className="w-16 h-16 rounded-2xl bg-[#252525] flex items-center justify-center mx-auto mb-4">
+                  <Broadcast weight="duotone" className="w-8 h-8 text-[#808078]" />
                 </div>
                 <h3 className="text-lg font-semibold mb-2">Keine Streams</h3>
-                <p className="text-[#71717A]">
+                <p className="text-[#808078]">
                   Erstelle deinen ersten Stream!
                 </p>
               </CardContent>
@@ -370,7 +370,7 @@ export default function StreamManagement() {
               {streams.map((stream) => (
                 <Card 
                   key={stream.id} 
-                  className={`bg-[#0F0F13] border-white/5 ${stream.is_live ? 'border-[#FF007F]/30' : ''}`}
+                  className={`bg-[#1A1A1A] border-#F0F0E8/5 ${stream.is_live ? 'border-[#B4FF00]/30' : ''}`}
                   data-testid={`stream-card-${stream.id}`}
                 >
                   <CardHeader className="pb-2">
@@ -385,7 +385,7 @@ export default function StreamManagement() {
                             </div>
                           )}
                         </div>
-                        <p className="text-sm text-[#A1A1AA] mt-1">
+                        <p className="text-sm text-[#C0C0B8] mt-1">
                           {getChannelName(stream.channel_id)}
                         </p>
                       </div>
@@ -393,15 +393,15 @@ export default function StreamManagement() {
                   </CardHeader>
                   <CardContent className="space-y-4">
                     {stream.description && (
-                      <p className="text-sm text-[#71717A] line-clamp-2">{stream.description}</p>
+                      <p className="text-sm text-[#808078] line-clamp-2">{stream.description}</p>
                     )}
                     
                     {/* Stream Key */}
                     {stream.stream_key && (
-                      <div className="bg-[#050505] rounded-lg p-3">
+                      <div className="bg-[#080808] rounded-lg p-3">
                         <div className="flex items-center justify-between">
                           <div>
-                            <p className="text-xs text-[#71717A] mb-1">Stream Key</p>
+                            <p className="text-xs text-[#808078] mb-1">Stream Key</p>
                             <p className="font-mono text-sm">{stream.stream_key}</p>
                           </div>
                           <Button 
@@ -421,8 +421,8 @@ export default function StreamManagement() {
                       <Button
                         onClick={() => toggleLive(stream)}
                         className={stream.is_live 
-                          ? "bg-[#FF007F] text-white hover:bg-[#FF007F]/80" 
-                          : "bg-[#39FF14] text-black hover:bg-[#39FF14]/80"
+                          ? "bg-[#B4FF00] text-[#F0F0E8] hover:bg-[#B4FF00]/80" 
+                          : "bg-[#B4FF00] text-black hover:bg-[#B4FF00]/80"
                         }
                         data-testid={`toggle-live-${stream.id}`}
                       >
@@ -443,7 +443,7 @@ export default function StreamManagement() {
                         <Button
                           variant="outline"
                           onClick={() => navigate(`/stream/${stream.id}`)}
-                          className="border-white/10"
+                          className="border-#F0F0E8/10"
                           data-testid={`view-stream-${stream.id}`}
                         >
                           <Eye weight="duotone" className="w-4 h-4 mr-2" />
@@ -471,7 +471,7 @@ export default function StreamManagement() {
                             <Trash weight="duotone" className="w-4 h-4" />
                           </Button>
                         </AlertDialogTrigger>
-                        <AlertDialogContent className="bg-[#0F0F13] border-white/10">
+                        <AlertDialogContent className="bg-[#1A1A1A] border-#F0F0E8/10">
                           <AlertDialogHeader>
                             <AlertDialogTitle>Stream löschen?</AlertDialogTitle>
                             <AlertDialogDescription>
@@ -479,7 +479,7 @@ export default function StreamManagement() {
                             </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
-                            <AlertDialogCancel className="border-white/10">Abbrechen</AlertDialogCancel>
+                            <AlertDialogCancel className="border-#F0F0E8/10">Abbrechen</AlertDialogCancel>
                             <AlertDialogAction 
                               onClick={() => deleteStream(stream.id)}
                               className="bg-red-500 hover:bg-red-600"
@@ -503,14 +503,14 @@ export default function StreamManagement() {
             <Dialog open={channelDialogOpen} onOpenChange={setChannelDialogOpen}>
               <DialogTrigger asChild>
                 <Button 
-                  className="bg-[#FF007F] text-white font-bold hover:bg-[#FF007F]/80 btn-glow-pink"
+                  className="bg-[#B4FF00] text-[#F0F0E8] font-bold hover:bg-[#B4FF00]/80 btn-glow-pink"
                   data-testid="create-channel-btn"
                 >
                   <Plus weight="bold" className="w-4 h-4 mr-2" />
                   Neuer Kanal
                 </Button>
               </DialogTrigger>
-              <DialogContent className="bg-[#0F0F13] border-white/10">
+              <DialogContent className="bg-[#1A1A1A] border-#F0F0E8/10">
                 <DialogHeader>
                   <DialogTitle className="font-['Outfit']">Neuen Kanal erstellen</DialogTitle>
                   <DialogDescription>
@@ -550,13 +550,13 @@ export default function StreamManagement() {
                   <Button 
                     variant="outline" 
                     onClick={() => setChannelDialogOpen(false)}
-                    className="border-white/10"
+                    className="border-#F0F0E8/10"
                   >
                     Abbrechen
                   </Button>
                   <Button 
                     onClick={createChannel}
-                    className="bg-[#FF007F] text-white font-bold hover:bg-[#FF007F]/80"
+                    className="bg-[#B4FF00] text-[#F0F0E8] font-bold hover:bg-[#B4FF00]/80"
                     data-testid="save-channel-btn"
                   >
                     Erstellen
@@ -567,13 +567,13 @@ export default function StreamManagement() {
           </div>
 
           {channels.length === 0 ? (
-            <Card className="bg-[#0F0F13] border-white/5">
+            <Card className="bg-[#1A1A1A] border-#F0F0E8/5">
               <CardContent className="p-12 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-[#18181C] flex items-center justify-center mx-auto mb-4">
-                  <Monitor weight="duotone" className="w-8 h-8 text-[#71717A]" />
+                <div className="w-16 h-16 rounded-2xl bg-[#252525] flex items-center justify-center mx-auto mb-4">
+                  <Monitor weight="duotone" className="w-8 h-8 text-[#808078]" />
                 </div>
                 <h3 className="text-lg font-semibold mb-2">Keine Kanäle</h3>
-                <p className="text-[#71717A]">
+                <p className="text-[#808078]">
                   Erstelle deinen ersten Kanal!
                 </p>
               </CardContent>
@@ -583,12 +583,12 @@ export default function StreamManagement() {
               {channels.map((channel) => (
                 <Card 
                   key={channel.id} 
-                  className={`bg-[#0F0F13] border-white/5 ${channel.is_live ? 'border-[#FF007F]/30' : ''}`}
+                  className={`bg-[#1A1A1A] border-#F0F0E8/5 ${channel.is_live ? 'border-[#B4FF00]/30' : ''}`}
                   data-testid={`channel-card-${channel.id}`}
                 >
                   <CardContent className="p-6">
                     <div className="flex items-center gap-4 mb-4">
-                      <div className="w-16 h-16 rounded-full bg-[#18181C] overflow-hidden flex-shrink-0">
+                      <div className="w-16 h-16 rounded-full bg-[#252525] overflow-hidden flex-shrink-0">
                         {channel.avatar_url ? (
                           <img 
                             src={channel.avatar_url} 
@@ -597,7 +597,7 @@ export default function StreamManagement() {
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center">
-                            <Monitor weight="duotone" className="w-8 h-8 text-[#71717A]" />
+                            <Monitor weight="duotone" className="w-8 h-8 text-[#808078]" />
                           </div>
                         )}
                       </div>
@@ -613,7 +613,7 @@ export default function StreamManagement() {
                     </div>
                     
                     {channel.description && (
-                      <p className="text-sm text-[#71717A] line-clamp-2 mb-4">{channel.description}</p>
+                      <p className="text-sm text-[#808078] line-clamp-2 mb-4">{channel.description}</p>
                     )}
                     
                     <div className="flex justify-end">
@@ -629,7 +629,7 @@ export default function StreamManagement() {
                             Löschen
                           </Button>
                         </AlertDialogTrigger>
-                        <AlertDialogContent className="bg-[#0F0F13] border-white/10">
+                        <AlertDialogContent className="bg-[#1A1A1A] border-#F0F0E8/10">
                           <AlertDialogHeader>
                             <AlertDialogTitle>Kanal löschen?</AlertDialogTitle>
                             <AlertDialogDescription>
@@ -637,7 +637,7 @@ export default function StreamManagement() {
                             </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
-                            <AlertDialogCancel className="border-white/10">Abbrechen</AlertDialogCancel>
+                            <AlertDialogCancel className="border-#F0F0E8/10">Abbrechen</AlertDialogCancel>
                             <AlertDialogAction 
                               onClick={() => deleteChannel(channel.id)}
                               className="bg-red-500 hover:bg-red-600"
